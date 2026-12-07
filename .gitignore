@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# Secrets and runtime data never belong in git
+.env
+storage/
+*.db
+*.db-wal
+*.db-shm

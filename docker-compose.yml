@@ -1,0 +1,38 @@
+# Works with `docker compose up -d --build` and as a Portainer stack (Web editor or Git repository).
+# Settings come from .env next to this file (CLI) or from the stack's "Environment variables" (Portainer).
+# Requires Docker Compose v2.24+ for `env_file.required`.
+name: oui-notes
+
+services:
+  notes:
+    build:
+      context: .
+      args:
+        UID: ${APP_UID:-1000}
+        GID: ${APP_GID:-1000}
+    image: oui-notes:latest
+    container_name: oui-notes
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-250}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      LINK_PREVIEWS: ${LINK_PREVIEWS:-true}
+      OCR_LANGS: ${OCR_LANGS:-eng+fra}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      # Loopback only: nginx on the host is the sole public entry point.
+      - "127.0.0.1:8085:8000"
+    volumes:
+      - /mnt/data/storage:/data/storage
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

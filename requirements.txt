@@ -1,0 +1,11 @@
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+argon2-cffi==25.1.0
+Pillow==13.0.0
+regex==2026.12.6
+# python-magic needs the system libmagic (installed in the Docker image).
+# On Windows the -bin fork bundles the DLL; the two packages cannot coexist.
+python-magic==0.4.27; sys_platform != "win32"
+python-magic-bin==0.4.14; sys_platform == "win32"
